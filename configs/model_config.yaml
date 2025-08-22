@@ -1,0 +1,149 @@
+# Model Configuration for Course Recommender System
+
+# Recommendation Engine Settings
+recommendation_engine:
+  # Collaborative Filtering Parameters
+  collaborative_filtering:
+    min_similar_users: 10
+    max_similar_users: 50
+    similarity_threshold: 0.1
+    
+  # Content-Based Filtering Parameters
+  content_based_filtering:
+    tfidf_max_features: 100
+    tfidf_stop_words: "english"
+    min_similarity_score: 0.05
+    
+  # Hybrid Recommendation Parameters
+  hybrid:
+    collaborative_weight: 0.7
+    content_weight: 0.3
+    
+  # Popularity Fallback
+  popularity:
+    min_ratings_for_popularity: 5
+    popularity_decay_factor: 0.95
+
+# Data Processing Settings
+data_processing:
+  # Data Cleaning
+  cleaning:
+    min_rating: 1
+    max_rating: 5
+    min_age: 13
+    max_age: 100
+    
+  # Feature Engineering
+  features:
+    course_text_columns: ["title", "description", "category"]
+    user_text_columns: ["interests"]
+    
+  # Sampling
+  sampling:
+    max_courses_per_user: 100
+    max_users_per_course: 1000
+
+# Model Training Settings
+training:
+  # Validation
+  validation:
+    test_size: 0.2
+    random_state: 42
+    cv_folds: 5
+    
+  # Hyperparameters
+  hyperparameters:
+    learning_rate: 0.01
+    max_iterations: 1000
+    convergence_threshold: 0.001
+    
+  # Model Persistence
+  persistence:
+    save_models: true
+    model_format: "pickle"
+    backup_models: true
+    max_backups: 5
+
+# Performance Settings
+performance:
+  # Caching
+  caching:
+    enable_cache: true
+    cache_ttl: 3600  # seconds
+    max_cache_size: 1000
+    
+  # Batch Processing
+  batch_processing:
+    batch_size: 100
+    max_workers: 4
+    
+  # Memory Management
+  memory:
+    max_memory_usage: "2GB"
+    cleanup_interval: 300  # seconds
+
+# A/B Testing Settings
+ab_testing:
+  # Traffic Split
+  traffic_split:
+    default_split: 0.5
+    min_sample_size: 100
+    
+  # Metrics
+  metrics:
+    primary_metric: "click_through_rate"
+    secondary_metrics: ["conversion_rate", "dwell_time"]
+    
+  # Experiment Duration
+  experiment:
+    min_duration_days: 7
+    max_duration_days: 30
+    significance_level: 0.05
+
+# API Settings
+api:
+  # Rate Limiting
+  rate_limiting:
+    requests_per_minute: 100
+    burst_limit: 20
+    
+  # Response Format
+  response:
+    include_metadata: true
+    include_confidence_scores: true
+    max_recommendations: 20
+    
+  # CORS
+  cors:
+    allowed_origins: ["*"]
+    allowed_methods: ["GET", "POST", "PUT", "DELETE"]
+    allowed_headers: ["*"]
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_logging: true
+  log_file: "logs/recommender.log"
+  max_file_size: "10MB"
+  backup_count: 5
+
+# Monitoring Settings
+monitoring:
+  # Health Checks
+  health_checks:
+    enabled: true
+    interval_seconds: 30
+    timeout_seconds: 5
+    
+  # Metrics Collection
+  metrics:
+    enabled: true
+    collection_interval: 60  # seconds
+    retention_days: 30
+    
+  # Alerts
+  alerts:
+    enabled: true
+    error_threshold: 0.05
+    latency_threshold_ms: 500
